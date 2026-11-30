@@ -8,8 +8,11 @@
 # Wipe:   docker compose down -v       # also deletes lab data
 #
 # This is a lab. Authd accepts enrollments without a password, and
-# ports 1514/1515/55000 are published on the Docker host. Do not expose
-# those ports to the internet.
+# ports 1514/1515 are published on the Docker host. Do not expose those
+# ports to the internet. The Wazuh API (55000) is NOT published here: this
+# base stack keeps the image's default API credentials, so it stays inside
+# Docker. The dashboard overlay (docker-compose.dashboard.yml) publishes it
+# only after dashboard.sh has set a random API password.
 
 name: wazuh-lab
 
@@ -22,7 +25,6 @@ services:
     ports:
       - "1514:1514"
       - "1515:1515"
-      - "55000:55000"
     volumes:
       - manager-logs:/var/ossec/logs
       - manager-etc:/var/ossec/etc

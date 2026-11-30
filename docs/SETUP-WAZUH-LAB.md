@@ -17,7 +17,7 @@ If a command below starts with `docker` and your shell says "permission denied" 
   - Docker Compose v2 (included with current Docker Desktop and current Docker Engine; check with `docker compose version`)
   - Git
 - About **2 CPUs and 2–4 GB of RAM** free for this slim lab (manager + agent only). That is much less than a full Wazuh all-in-one server, which also runs the indexer and dashboard.
-- Free ports **1514**, **1515**, and **55000** on the host. If something else already uses them, change the left-hand side of the port mappings in `lab/docker-compose.yml` (for example `"1514:1514"` becomes `"11514:1514"`) and use the new host port in any troubleshooting steps.
+- Free ports **1514** and **1515** on the host (plus **55000** if you add the optional dashboard overlay). If something else already uses them, change the left-hand side of the port mappings in `lab/docker-compose.yml` (for example `"1514:1514"` becomes `"11514:1514"`) and use the new host port in any troubleshooting steps. The base lab does not publish the Wazuh API (55000), because it still has the image's default API password; `lab/docker-compose.dashboard.yml` publishes it only after `dashboard.sh` sets a random one.
 
 Do not publish those ports to the public internet. This lab's enrollment service accepts new agents without a password.
 
