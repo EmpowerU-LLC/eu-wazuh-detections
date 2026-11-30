@@ -50,6 +50,9 @@ jobs:
           shellcheck --version
           shellcheck -x "${files[@]}"
 
+      - name: Dashboard script input-validation tests (offline)
+        run: python3 tests/test_dashboard_inputs.py
+
   logtest:
     # Loads the rule pack into each official manager image and checks every
     # synthetic sample in tests/samples/ against tests/logtest/expected.tsv.
