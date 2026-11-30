@@ -77,5 +77,16 @@ class DashboardInputs(unittest.TestCase):
                 self.assertIn("not group- or world-writable", r.stderr)
 
 
+class LabPorts(unittest.TestCase):
+    def test_wazuh_api_published_only_by_dashboard_overlay(self):
+        """The base lab keeps the image's default API password, so it must not publish 55000."""
+        base = (ROOT / "lab/docker-compose.yml").read_text()
+        overlay = (ROOT / "lab/docker-compose.dashboard.yml").read_text()
+        live = lambda t: "\n".join(l for l in t.splitlines() if not l.lstrip().startswith("#"))
+        self.assertNotIn("55000", live(base))
+        self.assertIn('"55000:55000"', live(overlay))
+        self.assertIn("API_PASSWORD=${EU_LAB_API_PASSWORD:?", overlay)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

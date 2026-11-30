@@ -29,6 +29,10 @@ services:
     # Filebeat, and set the Wazuh API password the dashboard uses.
     extra_hosts:
       - "wazuh-lab-indexer:host-gateway"
+    # The dashboard reaches the Wazuh API through the host (host-gateway), so 55000 is
+    # published only in this overlay, where API_PASSWORD below replaces the image default.
+    ports:
+      - "55000:55000"
     environment:
       - INDEXER_URL=https://wazuh-lab-indexer:9200
       - INDEXER_USERNAME=admin

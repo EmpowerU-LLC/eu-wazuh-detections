@@ -22,4 +22,4 @@ docker compose down -v        # also wipe lab data
 CONFIRM=yes ./simulate/run-all.sh     # fire the rules and report
 ```
 
-This is a lab. Enrollment has no password. Do not publish ports 1514, 1515, or 55000 to the internet.
+This is a lab. Enrollment has no password. Do not publish ports 1514, 1515, or 55000 to the internet. The base stack does not publish the Wazuh API (55000), which keeps the image's default API password; only the dashboard overlay publishes it, after `dashboard.sh` sets a random password.
